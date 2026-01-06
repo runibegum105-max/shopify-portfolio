@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopify Tracking Expert | Multi-Platform Pixel Setup</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== GLOBAL STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #1a2a6c;
+            --secondary: #3a7bd5;
+            --accent: #ffd166;
+            --light: #f8f9fa;
+            --dark: #333;
+            --gray: #666;
+            --success: #4CAF50;
+            --upwork: #6fda44;
+            --fiverr: #1dbf73;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* ===== NAVIGATION ===== */
+        nav {
+            background-color: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1rem;
+            transition: color 0.3s;
+            padding: 5px 0;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+        
+        .nav-links a.active {
+            color: var(--secondary);
+        }
+        
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--secondary);
+            border-radius: 2px;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+        
+        /* ===== HEADER ===== */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .header-content h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+        
+        .header-content p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+        
+        /* ===== MAIN CONTENT ===== */
+        main {
+            flex: 1;
+            padding: 60px 0;
+        }
+        
+        /* Page Content Styles */
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        .page-title {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .page-subtitle {
+            font-size: 1.4rem;
+            color: var(--secondary);
+            margin-bottom: 40px;
+            text-align: center;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* ===== HOME PAGE ===== */
+        .platforms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .platform-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 5px solid var(--secondary);
+        }
+        
+        .platform-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .platform-icon {
+            width: 70px;
+            height: 70px;
+            background-color: #f0f7ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+        
+        .platform-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .platform-card p {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+        
+        .platform-features {
+            list-style: none;
+            text-align: left;
+            margin-top: 20px;
+        }
+        
+        .platform-features li {
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .platform-features li:last-child {
+            border-bottom: none;
+        }
+        
+        .platform-features i {
+            color: var(--success);
+            margin-right: 10px;
+        }
+        
+        /* Hire Me Section */
+        .hire-section {
+            background: white;
+            border-radius: 10px;
+            padding: 50px;
+            margin: 60px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            border: 2px solid #f0f7ff;
+        }
+        
+        .hire-section h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .hire-section p {
+            font-size: 1.1rem;
+            color: var(--gray);
+            max-width: 800px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+        }
+        
+        .platform-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .platform-btn {
+            display: flex;
+            align-items: center;
+            padding: 15px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .upwork-btn {
+            background-color: var(--upwork);
+            color: white;
+        }
+        
+        .upwork-btn:hover {
+            background-color: #5ec936;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(111, 218, 68, 0.3);
+        }
+        
+        .fiverr-btn {
+            background-color: var(--fiverr);
+            color: white;
+        }
+        
+        .fiverr-btn:hover {
+            background-color: #1aac68;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(29, 191, 115, 0.3);
+        }
+        
+        .email-btn {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .email-btn:hover {
+            background-color: #2a6bc5;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(58, 123, 213, 0.3);
+        }
+        
+        .platform-btn i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 60px 0;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        .cta-section h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .cta-section p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent);
+            color: var(--primary);
+            padding: 16px 40px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .cta-button:hover {
+            background-color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* ===== SERVICES PAGE ===== */
+        .services-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 50px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        .service-detail {
+            background: white;
+            border-radius: 10px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-left: 5px solid var(--secondary);
+        }
+        
+        .service-detail h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .service-detail h3 i {
+            margin-right: 15px;
+            color: var(--secondary);
+        }
+        
+        .service-benefits {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .benefit {
+            padding: 20px;
+            background-color: #f8fbff;
+            border-radius: 8px;
+        }
+        
+        .benefit h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        /* ===== ABOUT PAGE ===== */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .about-text h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            color: var(--gray);
+            font-weight: 600;
+        }
+        
+        /* ===== CONTACT PAGE ===== */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+        
+        .contact-info {
+            padding: 20px 0;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 30px;
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background-color: #f0f7ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+        
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: auto;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+        
+        .hire-info {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        
+        .hire-info p {
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+        
+        .hire-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .hire-link {
+            display: inline-block;
+            padding: 8px 15px;
+            background-color: rgba(255, 255, 255, 0.15);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            transition: background-color 0.3s;
+        }
+        
+        .hire-link:hover {
+            background-color: rgba(255, 255, 255, 0.25);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 992px) {
+            .about-content,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+                display: none;
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .header-content h1 {
+                font-size: 2.2rem;
+            }
+            
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .platforms-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+            
+            .platform-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .platform-btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-content h1 {
+                font-size: 1.8rem;
+            }
+            
+            .page-title {
+                font-size: 1.8rem;
+            }
+            
+            .hire-section {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container nav-container">
+            <div class="logo">
+                <i class="fas fa-chart-line"></i>
+                Shopify Tracking Expert
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
+                <li><a href="#" class="nav-link" data-page="services">Services</a></li>
+                <li><a href="#" class="nav-link" data-page="about">About</a></li>
+                <li><a href="#" class="nav-link" data-page="contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <h1>Shopify Tracking Expert</h1>
+            <p>Professional GTM & Pixel Setup for Facebook, TikTok, Pinterest, LinkedIn, Twitter, Snapchat, Reddit & more</p>
+        </div>
+    </header>
+    
+    <!-- Main Content - Pages -->
+    <main>
+        <div class="container">
+            <!-- Home Page -->
+            <div class="page active" id="home-page">
+                <h2 class="page-title">Multi-Platform Tracking Solutions</h2>
+                <p class="page-subtitle">Fix tracking issues and boost Shopify store sales with accurate pixel implementation across all major platforms</p>
+                
+                <div class="platforms-grid">
+                    <div class="platform-card">
+                        <div class="platform-icon">
+                            <i class="fab fa-facebook-f"></i>
+                        </div>
+                        <h3>Facebook Pixel & CAPI</h3>
+                        <p>Complete Facebook Meta Pixel setup with Conversion API for accurate tracking</p>
+                        <ul class="platform-features">
+                            <li><i class="fas fa-check"></i> Event Tracking Setup</li>
+                            <li><i class="fas fa-check"></i> Conversion API Implementation</li>
+                            <li><i class="fas fa-check"></i> Custom Audiences</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="platform-card">
+                        <div class="platform-icon">
+                            <i class="fab fa-tiktok"></i>
+                        </div>
+                        <h3>TikTok Pixel</h3>
+                        <p>Optimize TikTok advertising with precise event tracking and optimization</p>
+                        <ul class="platform-features">
+                            <li><i class="fas fa-check"></i> Standard Events</li>
+                            <li><i class="fas fa-check"></i> Custom Events</li>
+                            <li><i class="fas fa-check"></i> Audience Building</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="platform-card">
+                        <div class="platform-icon">
+                            <i class="fab fa-linkedin-in"></i>
+                        </div>
+                        <h3>LinkedIn Insight Tag</h3>
+                        <p>Track conversions from LinkedIn campaigns and optimize ad spend</p>
+                        <ul class="platform-features">
+                            <li><i class="fas fa-check"></i> Insight Tag Installation</li>
+                            <li><i class="fas fa-check"></i> Conversion Tracking</li>
+                            <li><i class="fas fa-check"></i> Website Demographics</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="platform-card">
+                        <div class="platform-icon">
+                            <i class="fab fa-twitter"></i>
+                        </div>
+                        <h3>Twitter Pixel</h3>
+                        <p>Implement Twitter website tag for conversion tracking and remarketing</p>
+                        <ul class="platform-features">
+                            <li><i class="fas fa-check"></i> Universal Website Tag</li>
+                            <li><i class="fas fa-check"></i> Conversion Tracking</li>
+                            <li><i class="fas fa-check"></i> Audience Matching</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="platform-card">
+                        <div class="platform-icon">
+                            <i class="fab fa-snapchat-ghost"></i>
+                        </div>
+                        <h3>Snapchat Pixel</h3>
+                        <p>Track Snapchat ad performance and optimize for conversions</p>
+                        <ul class="platform-features">
+                            <li><i class="fas fa-check"></i> Snap Pixel Setup</li>
+                            <li><i class="fas fa-check"></i> Standard Events</li>
+                            <li><i class="fas fa-check"></i> Custom Conversions</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="platform-card">
+                        <div class="platform-icon">
+                            <i class="fab fa-reddit-alien"></i>
+                        </div>
+                        <h3>Reddit Pixel</h3>
+                        <p>Track Reddit ad conversions and build targeted audiences</p>
+                        <ul class="platform-features">
+                            <li><i class="fas fa-check"></i> Reddit Conversion Pixel</li>
+                            <li><i class="fas fa-check"></i> Event Tracking</li>
+                            <li><i class="fas fa-check"></i> Audience Segmentation</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Hire Me Section -->
+                <div class="hire-section">
+                    <h2>Hire Me on Freelance Platforms</h2>
+                    <p>I take all orders through my official freelance profiles. This ensures secure payments, clear scope of work, and professional delivery. Choose your preferred platform to view my services, reviews, and place an order.</p>
+                    
+                    <div class="platform-buttons">
+                        <a href="https://www.upwork.com/freelancers/~01004a5e44b38769f7" target="_blank" class="platform-btn upwork-btn">
+                            <i class="fab fa-upwork"></i> Hire on Upwork
+                        </a>
+                        
+                        <a href="https://www.fiverr.com/rakib_ahmed0?public_mode=true" target="_blank" class="platform-btn fiverr-btn">
+                            <i class="fas fa-star"></i> Hire on Fiverr
+                        </a>
+                        
+                        <a href="mailto:xentrackingofficial@gmail.com" class="platform-btn email-btn">
+                            <i class="fas fa-envelope"></i> Email: xentrackingofficial@gmail.com
+                        </a>
+                    </div>
+                    
+                    <p style="margin-top: 30px; font-size: 0.95rem; color: #666;">
+                        <i class="fas fa-info-circle"></i> For the best experience and secure transactions, please hire me through my official freelance profiles.
+                    </p>
+                </div>
+                
+                <div class="cta-section">
+                    <h2>Ready to Fix Your Tracking Issues?</h2>
+                    <p>Get accurate tracking across all platforms and boost your Shopify store sales with expert pixel setup services</p>
+                    <button class="cta-button" id="homeCta">View My Services</button>
+                </div>
+            </div>
+            
+            <!-- Services Page -->
+            <div class="page" id="services-page">
+                <h2 class="page-title">Our Tracking Services</h2>
+                <p class="page-subtitle">Comprehensive tracking solutions for all major advertising platforms</p>
+                
+                <div class="services-intro">
+                    <p>We specialize in setting up and troubleshooting tracking pixels, Google Tag Manager, and Conversion APIs for Shopify stores. Our services ensure accurate data collection for better decision making and improved ROAS.</p>
+                </div>
+                
+                <div class="service-detail">
+                    <h3><i class="fas fa-tools"></i> Platform-Specific Pixel Setup</h3>
+                    <p>We implement and configure tracking pixels for all major advertising platforms to ensure accurate conversion tracking and audience building.</p>
+                    
+                    <div class="service-benefits">
+                        <div class="benefit">
+                            <h4>Facebook & Instagram</h4>
+                            <p>Meta Pixel setup with Conversion API, custom events, and server-side tracking implementation.</p>
+                        </div>
+                        <div class="benefit">
+                            <h4>LinkedIn & Twitter</h4>
+                            <p>Professional network tracking with Insight Tag and Twitter website tag for B2B and brand campaigns.</p>
+                        </div>
+                        <div class="benefit">
+                            <h4>TikTok & Snapchat</h4>
+                            <p>Gen-Z platform tracking with advanced event configuration for mobile-focused campaigns.</p>
+                        </div>
+                        <div class="benefit">
+                            <h4>Reddit & Pinterest</h4>
+                            <p>Community and visual platform tracking for niche targeting and interest-based advertising.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="service-detail">
+                    <h3><i class="fas fa-code"></i> Google Tag Manager Implementation</h3>
+                    <p>Centralized tracking management through Google Tag Manager for easier maintenance and future updates.</p>
+                    
+                    <div class="service-benefits">
+                        <div class="benefit">
+                            <h4>GTM Container Setup</h4>
+                            <p>Complete GTM container implementation with proper naming conventions and organization.</p>
+                        </div>
+                        <div class="benefit">
+                            <h4>Custom Event Tracking</h4>
+                            <p>Track custom user interactions like scroll depth, form submissions, and video engagement.</p>
+                        </div>
+                        <div class="benefit">
+                            <h4>Data Layer Implementation</h4>
+                            <p>Proper data layer setup for enhanced ecommerce tracking and custom variable passing.</p>
+                        </div>
+                        <div class="benefit">
+                            <h4>Testing & Debugging</h4>
+                            <p>Comprehensive testing using GTM preview mode and browser developer tools.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="service-detail">
+                    <h3><i class="fas fa-server"></i> Conversion API Implementation</h3>
+                    <p>Server-side tracking setup to complement browser pixels for more accurate data collection in the privacy-focused era.</p>
+                    
+                    <div class="service-benefits">
+                        <div class="benefit">
+                            <h4>Facebook CAPI</h4>
+                            <p>Server-side tracking for Facebook to overcome browser restrictions and ad blockers.</p>
+                        </div>
+                        <div class="benefit">
+                            <h4>TikTok Events API</h4>
+                            <p>Server-side implementation for TikTok to ensure accurate conversion tracking.</p>
+                        </div>
+                        <div class="benefit">
+                            <h4>Cross-Platform Setup</h4>
+                            <p>Unified server-side tracking for multiple platforms from a single implementation.</p>
+                        </div>
+                        <div class="benefit">
+                            <h4>Data Validation</h4>
+                            <p>Ensure data consistency between browser and server-side tracking methods.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Hire Me Section on Services Page -->
+                <div class="hire-section">
+                    <h2>Ready to Implement These Services?</h2>
+                    <p>All services are available through my freelance profiles. Hire me on Upwork or Fiverr to get started with professional tracking implementation for your Shopify store.</p>
+                    
+                    <div class="platform-buttons">
+                        <a href="https://www.upwork.com/freelancers/~01004a5e44b38769f7" target="_blank" class="platform-btn upwork-btn">
+                            <i class="fab fa-upwork"></i> View Upwork Profile
+                        </a>
+                        
+                        <a href="https://www.fiverr.com/rakib_ahmed0?public_mode=true" target="_blank" class="platform-btn fiverr-btn">
+                            <i class="fas fa-star"></i> View Fiverr Profile
+                        </a>
+                        
+                        <a href="mailto:xentrackingofficial@gmail.com" class="platform-btn email-btn">
+                            <i class="fas fa-envelope"></i> Email for Questions
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- About Page -->
+            <div class="page" id="about-page">
+                <h2 class="page-title">About Shopify Tracking Expert</h2>
+                <p class="page-subtitle">Helping ecommerce businesses maximize advertising ROI through accurate tracking</p>
+                
+                <div class="about-content">
+                    <div class="about-text">
+                        <h3>My Mission</h3>
+                        <p>I founded Shopify Tracking Expert to solve a critical problem for ecommerce businesses: inaccurate tracking data that leads to wasted ad spend and missed opportunities.</p>
+                        
+                        <p>With the increasing complexity of digital advertising platforms and evolving privacy regulations, proper tracking implementation has become more important than ever.</p>
+                        
+                        <p>As a certified tracking specialist, I've implemented pixels and conversion APIs for over 500 Shopify stores, helping them achieve an average 35% increase in ROAS through accurate data collection and optimization.</p>
+                        
+                        <div class="stats">
+                            <div class="stat-item">
+                                <div class="stat-number">500+</div>
+                                <div class="stat-label">Stores Served</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">35%</div>
+                                <div class="stat-label">Avg. ROAS Increase</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">8</div>
+                                <div class="stat-label">Platforms Supported</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">24/7</div>
+                                <div class="stat-label">Support</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="about-text">
+                        <h3>Why Work With Me?</h3>
+                        <p><strong>Platform Expertise:</strong> I stay updated with the latest tracking requirements for all major advertising platforms including Facebook, TikTok, LinkedIn, Twitter, Snapchat, Reddit, and Pinterest.</p>
+                        
+                        <p><strong>Shopify Specialization:</strong> Unlike general tracking services, I specialize exclusively in Shopify stores and understand the platform's unique tracking requirements and limitations.</p>
+                        
+                        <p><strong>Privacy Compliance:</strong> All implementations are designed with privacy regulations in mind, ensuring proper consent management and data handling.</p>
+                        
+                        <p><strong>Ongoing Support:</strong> Tracking needs evolve as platforms update their requirements. I provide ongoing support to ensure your tracking remains accurate over time.</p>
+                        
+                        <!-- Hire Me Button on About Page -->
+                        <div style="margin-top: 30px;">
+                            <a href="https://www.upwork.com/freelancers/~01004a5e44b38769f7" target="_blank" class="platform-btn upwork-btn" style="display: inline-flex; margin-right: 15px;">
+                                <i class="fab fa-upwork"></i> Hire on Upwork
+                            </a>
+                            <a href="https://www.fiverr.com/rakib_ahmed0?public_mode=true" target="_blank" class="platform-btn fiverr-btn" style="display: inline-flex;">
+                                <i class="fas fa-star"></i> Hire on Fiverr
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Additional Hire Section on About Page -->
+                <div class="hire-section" style="margin-top: 60px;">
+                    <h2>Let's Work Together</h2>
+                    <p>I'm available for hire through my official freelance profiles. Check out my reviews, portfolio, and service packages on these platforms.</p>
+                    
+                    <div class="platform-buttons">
+                        <a href="https://www.upwork.com/freelancers/~01004a5e44b38769f7" target="_blank" class="platform-btn upwork-btn">
+                            <i class="fab fa-upwork"></i> Upwork Profile
+                        </a>
+                        
+                        <a href="https://www.fiverr.com/rakib_ahmed0?public_mode=true" target="_blank" class="platform-btn fiverr-btn">
+                            <i class="fas fa-star"></i> Fiverr Profile
+                        </a>
+                        
+                        <a href="mailto:xentrackingofficial@gmail.com" class="platform-btn email-btn">
+                            <i class="fas fa-envelope"></i> xentrackingofficial@gmail.com
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Contact Page -->
+            <div class="page" id="contact-page">
+                <h2 class="page-title">Contact & Hire Me</h2>
+                <p class="page-subtitle">For professional services, please hire me through my official freelance profiles</p>
+                
+                <div class="contact-container">
+                    <div class="hire-section" style="grid-column: 1 / -1;">
+                        <h2>How to Hire Me</h2>
+                        <p>To ensure secure transactions, clear scope of work, and professional delivery, I accept all orders through my official freelance profiles. Here's how you can get started:</p>
+                        
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 40px;">
+                            <div style="background: #f8fbff; padding: 25px; border-radius: 10px;">
+                                <h3 style="color: var(--primary); margin-bottom: 15px;"><i class="fab fa-upwork" style="color: var(--upwork);"></i> Upwork</h3>
+                                <p>For long-term projects, hourly contracts, and custom scopes of work.</p>
+                                <a href="https://www.upwork.com/freelancers/~01004a5e44b38769f7" target="_blank" class="platform-btn upwork-btn" style="margin-top: 15px; display: inline-block;">
+                                    View My Upwork Profile
+                                </a>
+                            </div>
+                            
+                            <div style="background: #f8fbff; padding: 25px; border-radius: 10px;">
+                                <h3 style="color: var(--primary); margin-bottom: 15px;"><i class="fas fa-star" style="color: var(--fiverr);"></i> Fiverr</h3>
+                                <p>For fixed-price packages, quick fixes, and standardized services.</p>
+                                <a href="https://www.fiverr.com/rakib_ahmed0?public_mode=true" target="_blank" class="platform-btn fiverr-btn" style="margin-top: 15px; display: inline-block;">
+                                    View My Fiverr Profile
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h3>Email</h3>
+                                <p>xentrackingofficial@gmail.com</p>
+                                <p>For questions, consultations, and inquiries before placing an order.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <h3>Response Time</h3>
+                                <p>I typically respond within 2-4 hours during business days</p>
+                                <p>Emergency support available for existing clients</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-headset"></i>
+                            </div>
+                            <div>
+                                <h3>Free Consultation</h3>
+                                <p>All new clients can schedule a free 15-minute consultation to discuss tracking needs before ordering.</p>
+                                <p>Contact me via email to schedule.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Shopify Tracking Expert</h3>
+                    <p>Professional tracking solutions for Shopify stores. Specializing in pixel implementation, Google Tag Manager setup, and Conversion API configuration across all major advertising platforms.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-nav-link" data-page="home">Home</a></li>
+                        <li><a href="#" class="footer-nav-link" data-page="services">Services</a></li>
+                        <li><a href="#" class="footer-nav-link" data-page="about">About</a></li>
+                        <li><a href="#" class="footer-nav-link" data-page="contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Hire Me</h3>
+                    <div class="hire-info">
+                        <p>For professional services and secure transactions, hire me through my official freelance profiles:</p>
+                        
+                        <div class="hire-links">
+                            <a href="https://www.upwork.com/freelancers/~01004a5e44b38769f7" target="_blank" class="hire-link">
+                                <i class="fab fa-upwork"></i> Upwork
+                            </a>
+                            <a href="https://www.fiverr.com/rakib_ahmed0?public_mode=true" target="_blank" class="hire-link">
+                                <i class="fas fa-star"></i> Fiverr
+                            </a>
+                            <a href="mailto:xentrackingofficial@gmail.com" class="hire-link">
+                                <i class="fas fa-envelope"></i> Email
+                            </a>
+                        </div>
+                        
+                        <p style="margin-top: 15px; font-size: 0.85rem;">
+                            Email: xentrackingofficial@gmail.com
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Shopify Tracking Expert. All rights reserved. | GTM & Pixel Setup Specialists | Hire me on Upwork & Fiverr</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Page navigation
+        const navLinksAll = document.querySelectorAll('.nav-link, .footer-nav-link');
+        const pages = document.querySelectorAll('.page');
+        
+        navLinksAll.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                // Get target page from data attribute
+                const targetPage = link.getAttribute('data-page');
+                
+                // Update active nav link
+                navLinksAll.forEach(navLink => navLink.classList.remove('active'));
+                link.classList.add('active');
+                
+                // Hide all pages
+                pages.forEach(page => page.classList.remove('active'));
+                
+                // Show target page
+                document.getElementById(`${targetPage}-page`).classList.add('active');
+                
+                // Close mobile menu if open
+                if (navLinks.classList.contains('active')) {
+                    navLinks.classList.remove('active');
+                    mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                }
+                
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+        
+        // CTA button handlers - Redirect to services page
+        document.getElementById('homeCta').addEventListener('click', () => {
+            navLinksAll.forEach(link => link.classList.remove('active'));
+            document.querySelector('[data-page="services"]').classList.add('active');
+            
+            pages.forEach(page => page.classList.remove('active'));
+            document.getElementById('services-page').classList.add('active');
+            
+            // Close mobile menu if open
+            if (navLinks.classList.contains('active')) {
+                navLinks.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            }
+            
+            // Scroll to hire section
+            setTimeout(() => {
+                const hireSection = document.querySelector('#services-page .hire-section');
+                if (hireSection) {
+                    hireSection.scrollIntoView({ behavior: 'smooth' });
+                }
+            }, 100);
+        });
+        
+        // Open Upwork profile in new tab
+        document.querySelectorAll('.upwork-btn, .hire-link[href*="upwork"]').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                if (!btn.getAttribute('href').startsWith('https://www.upwork.com')) {
+                    e.preventDefault();
+                    window.open('https://www.upwork.com/freelancers/~01004a5e44b38769f7', '_blank');
+                }
+            });
+        });
+        
+        // Open Fiverr profile in new tab
+        document.querySelectorAll('.fiverr-btn, .hire-link[href*="fiverr"]').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                if (!btn.getAttribute('href').startsWith('https://www.fiverr.com')) {
+                    e.preventDefault();
+                    window.open('https://www.fiverr.com/rakib_ahmed0?public_mode=true', '_blank');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
